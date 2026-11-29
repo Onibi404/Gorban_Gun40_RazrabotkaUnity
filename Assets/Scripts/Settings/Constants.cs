@@ -9,6 +9,9 @@ namespace Netologia.TowerDefence.Settings
 		[field: Range(0f, 1f), Header("---Common Constants---")]
 		public float SellPercent { get; private set; } = .7f;
 
+		[field: SerializeField, Min(0), Tooltip("Урон замку при достижении конца пути")]
+		public int UnitDamage { get; private set; } = 10;
+
 		
 		
 		[field: SerializeField, Tooltip("Множитель дебафа на скорость юнитов от ледяного эффекта")]

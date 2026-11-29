@@ -51,6 +51,7 @@ namespace Netologia.TowerDefence.Behaviors
 			_projectiles.ManualUpdate();
 			//Remove all targets
 			_units.ManualUpdate();
+			if (!TimeManager.IsGame) return;
 			//Find new targets
 			_towers.ManualUpdate();
 			_interface.ManualUpdate();

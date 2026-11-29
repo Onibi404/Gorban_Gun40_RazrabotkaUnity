@@ -12,10 +12,10 @@ namespace Netologia.Systems
 {
 	public class UnitSystem : GameObjectPoolContainer<Unit>, Director.IManualUpdate
 	{
-		private Director _director;					
-		private EffectSystem _effects;				
-		private Constants _constants;				
-		private Vector3[] _path;					
+		private Director _director;					//injected
+		private EffectSystem _effects;				//injected
+		private Constants _constants;				//injected
+		private Vector3[] _path;					//injected
 
 		[SerializeField, Min(0.01f)]
 		private float _arrivalDistance = 0.1f;
@@ -42,6 +42,8 @@ namespace Netologia.Systems
 
         public void ManualUpdate()
         {
+            float delta = TimeManager.DeltaTime;
+            float now = TimeManager.Time;
             foreach (var pair in this)
             {
                 foreach (var unit in pair)
@@ -52,62 +54,70 @@ namespace Netologia.Systems
                         continue;
                     }
 
-                    if (unit.PathIndex >= _path.Length)
+                    // Fire damage is based on maximum HP and active stacks.
+                    unit.CurrentHealth -= unit.Stats.Health * _constants.FireDebuffDamageMult
+                        * unit.CountEffect(ElementalType.Fire) * delta;
+                    unit.TryRemoveEffect(now, ElementalType.Fire);
+                    unit.TryRemoveEffect(now, ElementalType.Ice);
+
+                    if (unit.CurrentHealth <= 0)
                     {
                         DespawnUnit(unit, unit.transform.position);
                         continue;
                     }
 
+                    if (unit.PathIndex >= _path.Length)
+                    {
+                        ReachCastle(unit);
+                        if (!TimeManager.IsGame) return;
+                        continue;
+                    }
+
                     Vector3 target = _path[unit.PathIndex];
-
-                    float directionX = target.x - unit.transform.position.x;
-                    unit.FlipByDirection(directionX);
-
+                    unit.FlipByDirection(target.x - unit.transform.position.x);
                     unit.transform.position = Vector3.MoveTowards(
-                        unit.transform.position,
-                        target,
-                        unit.MoveSpeed * Time.deltaTime);
+                        unit.transform.position, target, unit.MoveSpeed * delta);
 
                     if (Vector3.SqrMagnitude(unit.transform.position - target) <= _arrivalDistance)
                     {
                         unit.PathIndex++;
-
                         if (unit.PathIndex >= _path.Length)
                         {
-                            
-                            _director.AddPlayerDamage(10); 
-                           
+                            ReachCastle(unit);
+                            if (!TimeManager.IsGame) return;
                         }
-
                     }
                 }
             }
         }
 
+        private void ReachCastle(Unit unit)
+        {
+            ReturnUnit(unit);
+            _director.AddPlayerDamage(_constants.UnitDamage);
+        }
+
+        private void ReturnUnit(Unit unit)
+        {
+            OnDespawnUnitHandler?.Invoke(unit.ID);
+            this[unit.Ref].ReturnElement(unit.ID);
+        }
 
         private void DespawnUnit(Unit unit, in Vector3 position)
-		{
-            
-            if (unit.CurrentHealth <= 0 && !unit.HasEffect)
-                CombatEffects.Death(position);
+        {
+            if (unit.HasEffect)
+            {
+                var effect = _effects[unit.DieEffect].Get;
+                effect.transform.position = position;
+                effect.Play();
+            }
+            if (unit.HasSound)
+                AudioManager.PlayHit(unit.DieSound);
 
-			
-			if (unit.HasEffect)
-			{
-				var effect = _effects[unit.DieEffect].Get;
-				effect.transform.position = position;
-				effect.Play();
-			}
-			
-			if (unit.HasSound)
-			{
-				AudioManager.PlayHit(unit.DieSound);
-			}
+            _director.AddMoney(unit.Stats.Cost);
+            ReturnUnit(unit);
+        }
 
-			_director.AddMoney(unit.Stats.Cost);
-			this[unit.Ref].ReturnElement(unit.ID);
-		}
-		
 		[Inject]
 		private void Construct(EffectSystem effects, Director director, Constants constants, WaveController path)
 		{

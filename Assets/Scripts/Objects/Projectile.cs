@@ -38,7 +38,11 @@ namespace Netologia.TowerDefence
 		}
 		
 		public void ResetTarget()
-			=> (_endPosition, _target) = (_target.transform.position, null);
+			{
+			if (_target != null) _endPosition = _target.transform.position;
+			_target = null;
+			TargetID = -1;
+		}
 
 		public void PrepareData(Vector3 position, Unit target, float damage, ElementalType type)
 		{
