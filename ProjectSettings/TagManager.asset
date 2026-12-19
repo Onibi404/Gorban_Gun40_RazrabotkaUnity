@@ -4,7 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Pin
+  - Enemy
+  - CommandPost
+  - Mine
   layers:
   - Default
   - TransparentFX
@@ -12,15 +14,15 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Units
+  - Buildings
+  - Floor
+  - Minimap
+  - Attack
+  - Placement
+  - Fog of War
+  - Fog of War Vision
+  - RenderOverFog
   - 
   - 
   - 

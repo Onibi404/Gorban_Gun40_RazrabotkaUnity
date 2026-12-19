@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Tankman
+  m_Controller: {fileID: 9100000, guid: eeb431d5f9a53284db14ea77c8f9824e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -203655887218126122, guid: 5126661892001ff4496ad75162878ab3, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: de6a3a0df69d52e41bb121a0d315282d, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: ce814b1411132454dba440d7dad30764, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: b97dfe84eb7112a4e8bf0d2e75dacb01, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: a89bb4b0f40d2f04d9e5ad307f0733ef, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f20a71f98a4eba3499400588d568d119, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b8c531cc388bc844b8bc03cef3f1bec, type: 2}
+    m_OverrideClip: {fileID: -203655887218126122, guid: e5ecc03346117914284c40e742e24046, type: 3}

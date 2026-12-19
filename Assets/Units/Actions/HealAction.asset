@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb4d4f7376bbf646936a6c0da038b38, type: 3}
+  m_Name: HealAction
+  m_EditorClassIdentifier: Assembly-CSharp::HealAction
+  <Name>k__BackingField: Heal
+  <Icon>k__BackingField: {fileID: 21300000, guid: 551206780bf1ac8478cf96e741dab1a8, type: 3}
+  <HotKey>k__BackingField: 22
+  <UIPosition>k__BackingField: 3
+  <IsSingleUnitAction>k__BackingField: 0
+  <UseClickToExecute>k__BackingField: 1
+  <ExecuteAudio>k__BackingField: []
+  <Restrictions>k__BackingField: []
+  <CursorIcon>k__BackingField: {fileID: 2800000, guid: e13be047e55303c43827df0e7b9adfec, type: 3}
+  moveAction: {fileID: 11400000, guid: 294ac8375577a6641918538431387b6e, type: 2}
