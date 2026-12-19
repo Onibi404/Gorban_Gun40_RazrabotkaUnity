@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34632c87c82091e40b0f3bf6beb4df67, type: 3}
+  m_Name: StoreHouse
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Building
+  <Name>k__BackingField: Store House
+  <Icon>k__BackingField: {fileID: 21300000, guid: 6f2515f13e5637c4daada8abc8c3c30c, type: 3}
+  <UnitPrefab>k__BackingField: {fileID: 3468724911762144041, guid: 3bebfa0d0019f20419569b26f7a283e6, type: 3}
+  <Health>k__BackingField: 250
+  <GenerationTime>k__BackingField: 8
+  <Cost>k__BackingField: {fileID: 11400000, guid: 0659f3a553f28dd41ad841fd8adeda43, type: 2}
+  <SelectionAudioClips>k__BackingField:
+  - {fileID: 8300000, guid: 98bda52913803ea489bba76a4ff64381, type: 3}
+  - {fileID: 8300000, guid: f8d3ca1976c9d3c428df706436235e83, type: 3}
+  - {fileID: 8300000, guid: e7c470bba47b2a147902fb9a1b457c0a, type: 3}
+  - {fileID: 8300000, guid: 22c7f4206c377154db48c8dbb9fbc395, type: 3}
+  <VisionConf>k__BackingField: {fileID: 11400000, guid: 1fabcd4d1338df14d8d09f80d0d18ea1, type: 2}
+  <PrebuildMaterial>k__BackingField: {fileID: 2100000, guid: d83ecade081c9e84b8d9c103e26560ae, type: 2}

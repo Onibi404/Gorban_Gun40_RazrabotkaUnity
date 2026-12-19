@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d15853b3a2d02644bb54ebaf84944f1, type: 3}
+  m_Name: Recruit Point
+  m_EditorClassIdentifier: Assembly-CSharp::RecruitPoint
+  <Name>k__BackingField: Recruit Point
+  <Icon>k__BackingField: {fileID: 21300000, guid: 575c64041e3c5314d893fa189e4d3d4e, type: 3}
+  <HotKey>k__BackingField: 38
+  <UIPosition>k__BackingField: 5
+  <IsSingleUnitAction>k__BackingField: 0
+  <UseClickToExecute>k__BackingField: 1
+  <ExecuteAudio>k__BackingField:
+  - {fileID: 8300000, guid: 2c35d415acb41984aa5befb916ec6651, type: 3}
+  <Restrictions>k__BackingField: []
+  <CursorIcon>k__BackingField: {fileID: 0}
+  <IgnoreTerrain>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 54
